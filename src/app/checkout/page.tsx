@@ -9,7 +9,6 @@ import Link from 'next/link';
 export default function CheckoutPage() {
   const { items, total } = useCart();
   const [step, setStep] = useState(1);
-  const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -26,7 +25,7 @@ export default function CheckoutPage() {
     return (
       <>
         <Header />
-        <div className="max-w-7xl mx-auto px-4 py-16 text-center">
+        <div className="max-w-7xl mx-auto px-4 pt-28 pb-16 text-center">
           <h1 className="text-4xl font-bold mb-6">Checkout</h1>
           <p>Your cart is empty</p>
           <Link href="/products" className="btn-primary mt-4 inline-block">
@@ -43,43 +42,11 @@ export default function CheckoutPage() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handlePayment = async () => {
-    try {
-      setLoading(true);
-
-      const response = await fetch('/api/paymob/create-payment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: Math.round(total * 1.1 * 100), // cents
-          items,
-          billingData: formData
-        })
-      });
-
-      const data = await response.json();
-
-      if (!data.iframeUrl) {
-        alert("Payment initialization failed");
-        return;
-      }
-
-      // Redirect to Paymob iframe
-      window.location.href = data.iframeUrl;
-
-    } catch (err) {
-      console.error(err);
-      alert("Something went wrong");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <>
       <Header />
 
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-7xl mx-auto px-4 pt-28 pb-12">
         <h1 className="text-4xl font-bold mb-8">Checkout</h1>
 
         <div className="grid lg:grid-cols-3 gap-8">
@@ -152,13 +119,7 @@ export default function CheckoutPage() {
                   Back
                 </button>
 
-                <button
-                  onClick={handlePayment}
-                  disabled={loading}
-                  className="btn-primary w-full"
-                >
-                  {loading ? "Processing..." : "Pay with Card"}
-                </button>
+                <p className="text-sm text-gray-600">Demo checkout. Orders and payments are unavailable.</p>
               </>
             )}
 

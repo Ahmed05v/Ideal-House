@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import Header from '@/components/Header';
 
 import { useState } from 'react';
@@ -31,12 +33,12 @@ export default function Home() {
               Discover curated collections of premium furniture that transforms your house into a sanctuary of comfort and elegance.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <a href="/products" className="px-8 py-4 bg-white text-gray-900 font-bold rounded-lg hover:bg-gray-100 transition-all inline-block">
+              <Link href="/products" className="px-8 py-4 bg-white text-gray-900 font-bold rounded-lg hover:bg-gray-100 transition-all inline-block">
                 Shop Now
-              </a>
-              <a href="/about" className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition-all inline-block">
+              </Link>
+              <Link href="/about" className="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition-all inline-block">
                 Learn More
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -56,7 +58,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Collection Card 1 */}
-            <a href="/products" className="group overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+            <Link href="/products" className="group overflow-hidden rounded-2xl shadow-lg cursor-pointer">
               <div className="relative h-80 bg-cover bg-center overflow-hidden"
                    style={{backgroundImage: 'url("https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80")'}}>
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition duration-300"></div>
@@ -65,10 +67,10 @@ export default function Home() {
                   <p className="text-gray-100">Comfort meets style</p>
                 </div>
               </div>
-            </a>
+            </Link>
 
             {/* Collection Card 2 */}
-            <a href="/products" className="group overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+            <Link href="/products" className="group overflow-hidden rounded-2xl shadow-lg cursor-pointer">
               <div className="relative h-80 bg-cover bg-center overflow-hidden"
                    style={{backgroundImage: 'url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80")'}}>
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition duration-300"></div>
@@ -77,10 +79,10 @@ export default function Home() {
                   <p className="text-gray-100">Restful elegance</p>
                 </div>
               </div>
-            </a>
+            </Link>
 
             {/* Collection Card 3 */}
-            <a href="/products" className="group overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+            <Link href="/products" className="group overflow-hidden rounded-2xl shadow-lg cursor-pointer">
               <div className="relative h-80 bg-cover bg-center overflow-hidden"
                    style={{backgroundImage: 'url("https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600&q=80")'}}>
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition duration-300"></div>
@@ -89,7 +91,7 @@ export default function Home() {
                   <p className="text-gray-100">Gather in style</p>
                 </div>
               </div>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -145,8 +147,8 @@ export default function Home() {
               { name: 'Dining', desc: 'Tables & dining sets', img: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800&q=80' },
               { name: 'Bedroom', desc: 'Beds & bedroom furniture', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80' },
               { name: 'Office', desc: 'Desks, shelves & storage', img: 'https://images.unsplash.com/photo-1593642632409-0c6688e566c0?w=800&q=80' }
-            ].map((cat, i) => (
-              <a key={i} href="/products" className="group relative h-80 overflow-hidden rounded-2xl shadow-xl cursor-pointer">
+            ].map((cat) => (
+              <Link key={cat.name} href="/products" className="group relative h-80 overflow-hidden rounded-2xl shadow-xl cursor-pointer">
                 <div className="absolute inset-0 bg-cover bg-center"
                      style={{backgroundImage: `url("${cat.img}")`}}>
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition duration-300"></div>
@@ -155,7 +157,7 @@ export default function Home() {
                   <h3 className="text-4xl font-serif font-bold mb-2 group-hover:scale-110 transition">{cat.name}</h3>
                   <p className="text-white/80">{cat.desc}</p>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -171,7 +173,7 @@ export default function Home() {
             What Our Customers Say
           </h2>
           <p className="text-white/80 text-center mb-16 text-lg">
-            Join thousands who've transformed their homes
+            Join thousands who&apos;ve transformed their homes
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -184,7 +186,7 @@ export default function Home() {
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, j) => <span key={j} className="text-yellow-400 text-lg">★</span>)}
                 </div>
-                <p className="text-white/90 mb-6 italic">"{t.text}"</p>
+                <p className="text-white/90 mb-6 italic">&quot;{t.text}&quot;</p>
                 <div>
                   <p className="font-bold">{t.name}</p>
                   <p className="text-white/60 text-sm">{t.role}</p>
@@ -224,29 +226,29 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <a href="/" className="font-serif font-bold text-lg mb-4 block">Ideal House</a>
+              <Link href="/" className="font-serif font-bold text-lg mb-4 block">Ideal House</Link>
               <p className="text-gray-400 text-sm">Premium furniture for modern living</p>
             </div>
             <div>
               <h4 className="font-bold mb-4">Shop</h4>
               <ul className="space-y-2 text-gray-400 text-sm">
-                <li><a href="/products" className="hover:text-white">All Products</a></li>
-                <li><a href="/products" className="hover:text-white">New Arrivals</a></li>
-                <li><a href="/products" className="hover:text-white">Collections</a></li>
+                <li><Link href="/products" className="hover:text-white">All Products</Link></li>
+                <li><Link href="/products" className="hover:text-white">New Arrivals</Link></li>
+                <li><Link href="/products" className="hover:text-white">Collections</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Support</h4>
               <ul className="space-y-2 text-gray-400 text-sm">
-                <li><a href="/contact" className="hover:text-white">Contact Us</a></li>
-                <li><a href="/contact" className="hover:text-white">Shipping Info</a></li>
-                <li><a href="/contact" className="hover:text-white">Returns</a></li>
+                <li><Link href="/contact" className="hover:text-white">Contact Us</Link></li>
+                <li><Link href="/contact" className="hover:text-white">Shipping Info</Link></li>
+                <li><Link href="/contact" className="hover:text-white">Returns</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Company</h4>
               <ul className="space-y-2 text-gray-400 text-sm">
-                <li><a href="/about" className="hover:text-white">About Us</a></li>
+                <li><Link href="/about" className="hover:text-white">About Us</Link></li>
                 <li><a href="#" className="hover:text-white">Privacy Policy</a></li>
                 <li><a href="#" className="hover:text-white">Terms</a></li>
               </ul>

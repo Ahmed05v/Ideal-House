@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useState, useContext, ReactNode, useEffect } from 'react';
+import { createContext, useContext, ReactNode, useSyncExternalStore } from 'react';
 
 interface User {
   id: string;
@@ -36,15 +36,43 @@ const FAKE_USERS = [
   },
 ];
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+const SESSION_KEY = 'auth_user';
+const SESSION_EVENT = 'ideal-house:demo-session';
 
-  useEffect(() => {
-    const stored = localStorage.getItem('auth_user');
-    if (stored) {
-      setUser(JSON.parse(stored));
-    }
-  }, []);
+function readSession() {
+  return localStorage.getItem(SESSION_KEY);
+}
+
+function parseSession(session: string | null): User | null {
+  if (!session) return null;
+  try {
+    const value = JSON.parse(session);
+    if (value && typeof value.id === 'string' && typeof value.name === 'string'
+      && typeof value.email === 'string' && typeof value.isAdmin === 'boolean') return value;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function subscribeToSession(onChange: () => void) {
+  window.addEventListener('storage', onChange);
+  window.addEventListener(SESSION_EVENT, onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener(SESSION_EVENT, onChange);
+  };
+}
+
+function writeSession(user: User | null) {
+  if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+  else localStorage.removeItem(SESSION_KEY);
+  window.dispatchEvent(new Event(SESSION_EVENT));
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const session = useSyncExternalStore(subscribeToSession, readSession, () => null);
+  const user = parseSession(session);
 
   const login = async (email: string, password: string) => {
     const found = FAKE_USERS.find(
@@ -62,8 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: found.isAdmin,
     };
 
-    setUser(loggedUser);
-    localStorage.setItem('auth_user', JSON.stringify(loggedUser));
+    writeSession(loggedUser);
   };
 
   const register = async (name: string, email: string, password: string) => {
@@ -74,13 +101,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: false,
     };
 
-    setUser(newUser);
-    localStorage.setItem('auth_user', JSON.stringify(newUser));
+    writeSession(newUser);
   };
 
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem('auth_user');
+    writeSession(null);
   };
 
   return (

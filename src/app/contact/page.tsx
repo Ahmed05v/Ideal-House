@@ -36,7 +36,7 @@ export default function ContactPage() {
           Get in Touch
         </h1>
         <p className="text-xl text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-          Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+          Have questions? We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -84,7 +84,7 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-md p-8">
               {submitted && (
                 <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-                  Thank you! We'll get back to you soon.
+                  Thank you! We&apos;ll get back to you soon.
                 </div>
               )}
 

@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import Header from '@/components/Header';
@@ -24,9 +26,9 @@ export default function ProductDetailPage() {
           <div className="text-center">
             <div className="text-6xl mb-4">😕</div>
             <p className="text-gray-600 text-lg">Product not found</p>
-            <a href="/products" className="mt-6 inline-block px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-lg hover:shadow-lg transition-all duration-300">
+            <Link href="/products" className="mt-6 inline-block px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-lg hover:shadow-lg transition-all duration-300">
               Browse All Products
-            </a>
+            </Link>
           </div>
         </div>
         <Footer />
@@ -55,7 +57,7 @@ export default function ProductDetailPage() {
       {/* Breadcrumb */}
       <div className="bg-gray-50 border-b">
         <div className="max-w-7xl mx-auto px-4 py-4">
-          <a href="/products" className="text-primary hover:underline">Products</a> / <span className="text-gray-600">{product.name}</span>
+          <Link href="/products" className="text-primary hover:underline">Products</Link> / <span className="text-gray-600">{product.name}</span>
         </div>
       </div>
 
@@ -199,7 +201,7 @@ export default function ProductDetailPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {relatedProducts.map((p) => (
                 <div key={p.id} className="group">
-                  <a href={`/products/${p.id}`}>
+                  <Link href={`/products/${p.id}`}>
                     <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden h-full">
                       <div className="relative h-64 bg-gray-100 overflow-hidden">
                         <img
@@ -217,7 +219,7 @@ export default function ProductDetailPage() {
                         </p>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               ))}
             </div>

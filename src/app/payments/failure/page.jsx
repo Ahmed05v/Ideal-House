@@ -1,3 +1,4 @@
+import Link from 'next/link';
 export default function PaymentFailure() {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -8,9 +9,9 @@ export default function PaymentFailure() {
           <p className="text-gray-600 mb-8">
             There was an issue processing your payment.
           </p>
-          <a href="/checkout" className="btn-primary">
+          <Link href="/checkout" className="btn-primary">
             Try Again
-          </a>
+          </Link>
         </div>
       </div>
     );
