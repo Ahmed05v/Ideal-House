@@ -1,16 +1,17 @@
+import Link from 'next/link';
 export default function PaymentSuccess() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-green-600 mb-4">
-            Payment Successful!
+            Demo Payment Status
           </h1>
           <p className="text-gray-600 mb-8">
-            Your order has been confirmed.
+            This storefront does not process payments.
           </p>
-          <a href="/" className="btn-primary">
+          <Link href="/" className="btn-primary">
             Continue Shopping
-          </a>
+          </Link>
         </div>
       </div>
     );

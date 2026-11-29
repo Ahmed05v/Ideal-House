@@ -15,7 +15,7 @@ export default function AboutPage() {
             About Ideal House
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            We're passionate about creating beautiful, functional furniture that transforms houses into ideal homes.
+            We&apos;re passionate about creating beautiful, functional furniture that transforms houses into ideal homes.
           </p>
         </div>
 

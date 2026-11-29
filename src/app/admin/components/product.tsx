@@ -1,5 +1,4 @@
-import { useState } from 'react';
-export default function Product() { 
+export default function Product({ activeTab }: { activeTab: string }) {
     return (
         <>
              {/* Products Tab */}
